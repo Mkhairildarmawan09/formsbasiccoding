@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 2. Pemutar Lagu Otomatis: "About You" - The 1975
+  // 2. Pemutar Lagu Otomatis: "About You" - The 1975 (Kompatibel HP & Desktop)
   const musicToggleBtn = document.getElementById('musicToggleBtn');
   const musicStatusLabel = document.getElementById('musicStatusLabel');
   const localAudio = document.getElementById('localAudio');
@@ -146,12 +146,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (localAudio) {
     localAudio.volume = 0.85;
 
-    localAudio.addEventListener('loadeddata', () => {
+    const onLocalReady = () => {
+      if (useLocalMp3) return;
       useLocalMp3 = true;
       localAudio
         .play()
         .then(() => updateMusicUI(true, false))
         .catch(() => updateMusicUI(false, true));
+    };
+
+    localAudio.addEventListener('canplay', onLocalReady);
+    localAudio.addEventListener('loadedmetadata', () => {
+      useLocalMp3 = true;
+      updateMusicUI(false, true);
     });
 
     localAudio.addEventListener('error', () => {
@@ -159,62 +166,81 @@ document.addEventListener('DOMContentLoaded', () => {
       localFileIdx++;
       if (localFileIdx < DAFTAR_FILE_LAGU_LOKAL.length) {
         localAudio.src = DAFTAR_FILE_LAGU_LOKAL[localFileIdx];
+        localAudio.load();
       } else {
-        // Jika tidak ada file MP3 sama sekali, baru gunakan cadangan YouTube
         initYouTubeFallback();
       }
     });
 
-    // Mulai pencarian dari nama file pertama: about-you.mp3
     localAudio.src = DAFTAR_FILE_LAGU_LOKAL[0];
+    localAudio.load();
   } else {
     initYouTubeFallback();
   }
 
-  // Nyalakan suara otomatis pada sentuhan/klik pertama di layar
+  // Nyalakan suara pada klik/ketukan valid pertama di layar HP maupun Desktop
   function unmuteOnFirstInteraction() {
     if (hasUserInteracted) return;
-    hasUserInteracted = true;
 
     if (useLocalMp3 && localAudio) {
       localAudio
         .play()
-        .then(() => updateMusicUI(true, false))
-        .catch(() => {});
+        .then(() => {
+          hasUserInteracted = true;
+          updateMusicUI(true, false);
+          cleanupInteractionListeners();
+        })
+        .catch(() => {
+          updateMusicUI(false, true);
+        });
     } else if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      hasUserInteracted = true;
       ytPlayer.unMute();
       ytPlayer.setVolume(80);
       ytPlayer.playVideo();
       updateMusicUI(true, false);
+      cleanupInteractionListeners();
     }
+  }
 
-    ['click', 'touchstart', 'keydown'].forEach((evt) =>
+  function cleanupInteractionListeners() {
+    ['click', 'touchend', 'keydown'].forEach((evt) =>
       document.removeEventListener(evt, unmuteOnFirstInteraction)
     );
   }
 
-  ['click', 'touchstart', 'keydown'].forEach((evt) =>
+  ['click', 'touchend', 'keydown'].forEach((evt) =>
     document.addEventListener(evt, unmuteOnFirstInteraction, { passive: true })
   );
 
-  // Tombol Play / Pause manual di pojok kanan bawah
+  // Tombol Play / Pause manual di bagian bawah layar
   if (musicToggleBtn) {
     musicToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      hasUserInteracted = true;
 
       if (useLocalMp3 && localAudio) {
         if (!localAudio.paused) {
           localAudio.pause();
+          hasUserInteracted = true;
+          cleanupInteractionListeners();
           updateMusicUI(false, false);
         } else {
-          localAudio.play().then(() => updateMusicUI(true, false));
+          localAudio
+            .play()
+            .then(() => {
+              hasUserInteracted = true;
+              cleanupInteractionListeners();
+              updateMusicUI(true, false);
+            })
+            .catch(() => updateMusicUI(false, true));
         }
         return;
       }
 
       if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
 
+      hasUserInteracted = true;
+      cleanupInteractionListeners();
       const muted = typeof ytPlayer.isMuted === 'function' && ytPlayer.isMuted();
       if (isMusicPlaying && !muted) {
         ytPlayer.pauseVideo();
