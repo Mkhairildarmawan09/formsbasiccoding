@@ -1,7 +1,7 @@
 // ============================================================================
-// PENGATURAN UTAMA (Ganti email di bawah ini dengan alamat email aslimu)
+// PENGATURAN UTAMA (Isi dengan Access Key dari web3forms.com)
 // ============================================================================
-const EMAIL_PENGAJAR = 'EMAIL_KAMU@gmail.com';
+const WEB3FORMS_ACCESS_KEY = 'bded5dbc-8629-40ee-a3bd-9950af20f11a';
 
 // Daftar nama file MP3 lokal yang otomatis dicek di dalam folder proyek
 const DAFTAR_FILE_LAGU_LOKAL = [
@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Pesan Singkat Mentor untuk Kartu Kenangan Setelah Kirim Form
   const pythonQuotes = [
     {
-      text: '"Terima kasih sudah belajar Python bareng! Semoga setelah ini gak sering drama lupa titik dua (:) lagi ya. Sukses terus buat langkah kalian ke depannya!"',
+      text: '"Terima kasih sudah belajar dan berjuang bersama di kelas basic coding! Semoga setelah ini gak ada lagi yang takut sama SyntaxError wkwk, Sukses terus untuk kuliah dan langkah kalian ke depannya ya, Sampai jumpa di lain kesempatan gaiss!" — Sir Ari',
     },
   ];
   let currentQuoteIndex = 0;
@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
       anonToggleBtn.classList.toggle('active', isAnonymous);
       if (isAnonymous) {
         anonToggleBtn.textContent = '🙈 Anonim Aktif';
-        studentNameInput.value = 'Murid Rahasia 🐍';
+        studentNameInput.value = 'Mahasiswa Bayangan 🐍';
         studentNameInput.disabled = true;
       } else {
         anonToggleBtn.textContent = '👤 Mau Anonim?';
@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const namaFinal = isAnonymous
         ? 'Murid Rahasia 🐍'
-        : studentNameInput.value.trim() || 'Murid Kelas Python';
+        : studentNameInput.value.trim() || 'Murid Kelas Basic Coding';
 
       const kesanChecked = document.querySelector('input[name="Kesan_Belajar"]:checked');
       const kesanFinal = kesanChecked ? kesanChecked.value : '🐍 Seru & Gampang Dipahami!';
@@ -407,55 +407,50 @@ document.addEventListener('DOMContentLoaded', () => {
       );
 
       const payload = {
-        Nama_Murid: namaFinal,
-        Kesan_Belajar: kesanFinal,
-        Materi_Favorit:
-          materiTerpilih.length > 0 ? materiTerpilih.join(', ') : 'Semua pertemuan seru!',
-        Pesan_dan_Saran: pesan,
-        _subject: 'Pesan & Saran Penutup Kelas Dasar Python!',
-        _template: 'table',
-        _captcha: 'false',
-      };
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: 'Pesan & Saran Penutup Kelas Basic Coding!',
+      from_name: `${namaFinal} (Kelas Basic Coding)`,
+      Nama_Murid: namaFinal,
+      Kesan_Belajar: kesanFinal,
+      Materi_Favorit:
+      materiTerpilih.length > 0 ? materiTerpilih.join(', ') : 'Semua pertemuan seru!',
+      Pesan_dan_Saran: pesan,
+    };
 
-      if (EMAIL_PENGAJAR === 'EMAIL_KAMU@gmail.com') {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sedang Mengirim Pesanmu...';
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '🚀 Kirim Pesan ke Mentor';
-          showSuccessCard(namaFinal, kesanFinal);
-        }, 500);
-        return;
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'PASTE_ACCESS_KEY_KAMU_DI_SINI') {
+    errorBanner.textContent = 'Access Key Web3Forms belum diisi di file script.js!';
+    errorBanner.classList.add('show');
+    return;
+    }
+
+    const defaultBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sedang Mengirim Pesan...';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+      showSuccessCard(namaFinal, kesanFinal);
+      } else {
+      throw new Error(result.message || 'Gagal mengirim');
       }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sedang Mengirim ke Email Mentor...';
-
-      try {
-        const response = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(EMAIL_PENGAJAR)}`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify(payload),
-          }
-        );
-
-        if (response.ok) {
-          showSuccessCard(namaFinal, kesanFinal);
-        } else {
-          throw new Error('Gagal mengirim');
-        }
       } catch (err) {
-        errorBanner.textContent =
-          'Maaf, koneksi sempat terganggu. Coba tekan tombol kirim sekali lagi ya!';
-        errorBanner.classList.add('show');
+      errorBanner.textContent =
+      'Maaf, koneksi sempat terganggu. Coba tekan tombol kirim sekali lagi ya!';
+      errorBanner.classList.add('show');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '🚀 Kirim Pesan ke Mentor';
+      submitBtn.disabled = false;
+      submitBtn.textContent = defaultBtnText;
       }
     });
   }
