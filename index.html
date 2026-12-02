@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penutup Kelas Dasar Python</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cpath fill='%23387EB8' d='M54.5 6C30.1 6 31.6 16.6 31.6 16.6l.03 11h23.3v3.3H22.4S6.8 29.1 6.8 53.8c0 24.7 13.6 23.8 13.6 23.8h8.1V66.2s-.44-13.6 13.4-13.6h23.1s13 .21 13-12.5V19.1S79.9 6 54.5 6zm-12.8 7.6c2.3 0 4.2 1.9 4.2 4.2s-1.9 4.2-4.2 4.2-4.2-1.9-4.2-4.2 1.9-4.2 4.2-4.2z'/%3E%3Cpath fill='%23FFE052' d='M55.5 104c24.4 0 22.9-10.6 22.9-10.6l-.03-11H55.1v-3.3h32.5s15.6 1.8 15.6-22.9c0-24.7-13.6-23.8-13.6-23.8h-8.1v11.4s.44 13.6-13.4 13.6H45s-13-.21-13 12.5v21S30.1 104 55.5 104zm12.8-7.6c-2.3 0-4.2-1.9-4.2-4.2s1.9-4.2 4.2-4.2 4.2 1.9 4.2 4.2-1.9 4.2-4.2 4.2z'/%3E%3C/svg%3E"
+  />
+
+
+  <!-- Font dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Menghubungkan ke file style.css -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Latar Belakang Foto Penuh Satu Layar dengan Transisi Putih -->
+  <div class="bg-backdrop" aria-hidden="true">
+    <img
+      src="image_8602bc.png"
+      alt=""
+      class="bg-photo"
+      id="bgPhoto"
+    />
+    <div class="bg-white-fade"></div>
+  </div>
+
+  <!-- Canvas untuk efek perayaan confetti -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Header Atas -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+  <svg viewBox="0 0 110 110" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="pyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#387EB8" />
+        <stop offset="100%" stop-color="#366994" />
+      </linearGradient>
+      <linearGradient id="pyYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFE052" />
+        <stop offset="100%" stop-color="#FFC331" />
+      </linearGradient>
+    </defs>
+    <path
+      fill="url(#pyBlue)"
+      d="M54.5 6C30.1 6 31.6 16.6 31.6 16.6l.03 11h23.3v3.3H22.4S6.8 29.1 6.8 53.8c0 24.7 13.6 23.8 13.6 23.8h8.1V66.2s-.44-13.6 13.4-13.6h23.1s13 .21 13-12.5V19.1S79.9 6 54.5 6zm-12.8 7.6c2.3 0 4.2 1.9 4.2 4.2s-1.9 4.2-4.2 4.2-4.2-1.9-4.2-4.2 1.9-4.2 4.2-4.2z"
+    />
+    <path
+      fill="url(#pyYellow)"
+      d="M55.5 104c24.4 0 22.9-10.6 22.9-10.6l-.03-11H55.1v-3.3h32.5s15.6 1.8 15.6-22.9c0-24.7-13.6-23.8-13.6-23.8h-8.1v11.4s.44 13.6-13.4 13.6H45s-13-.21-13 12.5v21S30.1 104 55.5 104zm12.8-7.6c-2.3 0-4.2-1.9-4.2-4.2s1.9-4.2 4.2-4.2 4.2 1.9 4.2 4.2-1.9 4.2-4.2 4.2z"
+    />
+  </svg>
+</span>
+
+        <div>
+          <span class="brand-title">Kelas Dasar Python</span>
+          <span class="brand-sub">• Pertemuan Terakhir</span>
+        </div>
+      </div>
+      <span class="topbar-badge">Jumat Penutup Kelas</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Bagian 1: Sambutan & Simulasi Kode Python Dasar -->
+    <section class="hero">
+      <div class="badge-pill">✨ Pertemuan Terakhir • Terima Kasih Semua!</div>
+      <h1>
+        Gak kerasa, hari ini pertemuan terakhir kita belajar
+        <span class="highlight-underline">Dasar Python!</span>
+      </h1>
+      <p class="hero-desc">
+        Terima kasih sudah ikut belajar, nyoba-nyoba kode bareng, dan gak menyerah waktu ketemu
+        error. Sebelum kelas ini resmi ditutup, boleh dong tulis pesan, kesan, atau saran
+        jujurmu selama aku ngajar di kelas?
+      </p>
+    </section>
+
+   
+    <!-- Bagian 3: Formulir Pesan, Kesan & Saran (Terhubung ke FormSubmit.co) -->
+    <section class="card">
+      <div class="card-body">
+        <div id="formWrapper">
+          <div class="form-intro">
+            <h2>💌 Tulis Pesan, Kesan & Saran</h2>
+            <p>Ceritain aja dengan santai ya—semua masukanmu sangat berarti buat aku!</p>
+          </div>
+
+          <!-- Ganti EMAIL_KAMU@gmail.com di bawah (dan di file script.js) dengan email aslimu -->
+          <form
+            id="feedbackForm"
+            action="https://formsubmit.co/EMAIL_KAMU@gmail.com"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="Pesan & Saran Penutup Kelas Dasar Python!"
+            />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" style="display: none" />
+
+            <!-- 1. Nama / Panggilan -->
+            <div class="form-group">
+              <div class="label-row">
+                <label for="studentName" class="form-label">1. Nama atau Panggilanmu</label>
+                <button type="button" class="anon-toggle" id="anonToggleBtn">
+                  👤 Mau Anonim?
+                </button>
+              </div>
+              <input
+                type="text"
+                id="studentName"
+                name="Nama_Murid"
+                class="input-control"
+                placeholder="Contoh: Budi, Rina, atau nama panggilanmu di kelas..."
+              />
+            </div>
+
+            <!-- 2. Kesan Belajar Python -->
+            <div class="form-group">
+              <label class="form-label">2. Gimana rasanya belajar dasar Python kemarin?</label>
+              <div class="mood-grid">
+                <label class="mood-option">
+                  <input
+                    type="radio"
+                    name="Kesan_Belajar"
+                    value="🐍 Seru & Gampang Dipahami!"
+                    checked
+                  />
+                  <div class="mood-card">
+                    <span class="mood-emoji">🐍</span>
+                    <div>
+                      <div class="mood-title">Seru & Gampang Dipahami!</div>
+                      <div class="mood-sub">Ternyata belajar Python asik juga ya</div>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="mood-option">
+                  <input
+                    type="radio"
+                    name="Kesan_Belajar"
+                    value="😅 Sempat Pusing, Tapi Paham!"
+                  />
+                  <div class="mood-card">
+                    <span class="mood-emoji">😅</span>
+                    <div>
+                      <div class="mood-title">Sempat Pusing, Tapi Paham!</div>
+                      <div class="mood-sub">Drama spasi & titik dua, tapi akhirnya jalan</div>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="mood-option">
+                  <input
+                    type="radio"
+                    name="Kesan_Belajar"
+                    value="🔥 Nagih Pengen Lanjut!"
+                  />
+                  <div class="mood-card">
+                    <span class="mood-emoji">🔥</span>
+                    <div>
+                      <div class="mood-title">Nagih Pengen Lanjut!</div>
+                      <div class="mood-sub">Jadi pengen eksplor bikin program lain</div>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="mood-option">
+                  <input
+                    type="radio"
+                    name="Kesan_Belajar"
+                    value="☕ Otak Kerja Keras, Tapi Puas!"
+                  />
+                  <div class="mood-card">
+                    <span class="mood-emoji">☕</span>
+                    <div>
+                      <div class="mood-title">Otak Kerja Keras, Tapi Puas!</div>
+                      <div class="mood-sub">Bangga bisa ngerti dasar-dasar coding</div>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3. Materi / Bagian Favorit -->
+            <div class="form-group">
+              <label class="form-label">
+                3. Bagian mana yang paling kamu suka?
+                <span class="label-hint">(Boleh pilih lebih dari satu)</span>
+              </label>
+              <div class="topic-list" id="topicList">
+                <button type="button" class="topic-pill selected" data-topic='print("Hello World")'>
+                  ✓ print("Hello World")
+                </button>
+                <button type="button" class="topic-pill" data-topic="Variabel & Tipe Data">
+                  Variabel & Tipe Data
+                </button>
+                <button type="button" class="topic-pill" data-topic="Input & Output">
+                  Input & Output
+                </button>
+                <button type="button" class="topic-pill" data-topic="Percabangan (if / else)">
+                  Percabangan (if / else)
+                </button>
+                <button type="button" class="topic-pill" data-topic="Perulangan (for / while)">
+                  Perulangan (for / while)
+                </button>
+                <button type="button" class="topic-pill" data-topic="Bercandaan & Suasana Kelas">
+                  Bercandaan & Suasana Kelas
+                </button>
+                <button type="button" class="topic-pill" data-topic="Cara Penjelasan Mentor">
+                  Cara Penjelasan Mentor
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Pesan, Kesan & Saran -->
+            <div class="form-group">
+              <label for="messageText" class="form-label">
+                4. Pesan, kesan & saran buat cara ngajarku
+                <span class="required-star">*</span>
+              </label>
+              <textarea
+                id="messageText"
+                name="Pesan_dan_Saran"
+                class="textarea-control"
+                required
+                placeholder="Tulis apa aja di sini! Misalnya: bagian penjelasan mana yang paling enak dipahami, apa yang perlu aku perbaiki ke depannya, atau ucapan perpisahan sebelum kelas selesai..."
+              ></textarea>
+              <div class="helper-row">
+                <span>Jujur aja ya, masukanmu bakal sangat membantu 😊</span>
+                <span id="charCounter">0 karakter</span>
+              </div>
+            </div>
+
+            <div class="error-banner" id="errorBanner"></div>
+
+            <button type="submit" class="btn btn-submit" id="submitBtn">
+              🚀 Kirim Pesan ke Mentor
+            </button>
+          </form>
+        </div>
+
+        <!-- Tampilan Kartu Kenangan Setelah Terkirim -->
+        <div class="success-view" id="successView">
+          <div class="badge-pill badge-success">✅ Pesan Berhasil Terkirim!</div>
+          <h2 class="success-heading" id="successHeading">Terima Kasih Banyak! 🎉</h2>
+          <p class="success-subtext">
+            Masukan dan pesanmu sudah dikirim ke email mentor. Kamu boleh screenshot kartu di
+            bawah ini buat kenang-kenangan kelas kita!
+          </p>
+
+          <div class="memory-card">
+            <div class="memory-top">
+              <div>
+                <div class="memory-tag">Kartu Kenangan Kelas</div>
+                <strong class="memory-title">Dasar Pemrograman Python</strong>
+              </div>
+              <span class="memory-icon">🐍</span>
+            </div>
+
+            <div class="memory-grid">
+              <div class="memory-box">
+                <span>Nama Peserta</span>
+                <strong id="cardStudentName">Murid Kelas Python</strong>
+              </div>
+              <div class="memory-box">
+                <span>Kesan Kelas</span>
+                <strong id="cardMood" class="text-gold">Seru!</strong>
+              </div>
+            </div>
+
+            <div class="memory-quote">
+              <strong class="memory-quote-title">Pesan dari Mentor:</strong>
+              <em id="cardMentorQuote"></em>
+            </div>
+
+            <div class="memory-footer">
+              <span id="cardDate"></span>
+              <code class="text-gold">print("Sukses selalu!")</code>
+            </div>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" class="btn btn-outline" id="celebrateAgainBtn">
+              🎊 Rayakan Lagi
+            </button>
+            <button type="button" class="btn btn-primary" id="writeAnotherBtn">
+              Tulis Pesan Lainnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <code>print("Terima kasih sudah menjadi bagian dari kelas ini!")</code>
+    <span>Dibuat dengan ❤️ untuk Penutupan Kelas Dasar Pemrograman Python</span>
+  </footer>
+
+  <!-- Pemutar Musik Otomatis: The 1975 - About You -->
+  <!-- Simpan file lagu di folder yang sama dengan nama: about-you.mp3 -->
+  <audio id="localAudio" loop preload="auto"></audio>
+
+  <div class="yt-hidden-mount" aria-hidden="true">
+    <div id="ytPlayerMount"></div>
+  </div>
+
+  <button
+    type="button"
+    class="music-pill"
+    id="musicToggleBtn"
+    title="Putar / Jeda Lagu: About You - The 1975"
+  >
+    <span class="eq-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="musicStatusLabel">🎵 Putar: About You — The 1975</span>
+  </button>
+
+  <!-- Menghubungkan ke file script.js -->
+  <script src="script.js"></script>
+</body>
+</html>

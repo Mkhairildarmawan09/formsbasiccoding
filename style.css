@@ -1,0 +1,992 @@
+/* ============================================================================
+   PENGATURAN WARNA & GAYA TAMPILAN (style.css)
+   ============================================================================ */
+:root {
+  --bg-cream: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f1ea;
+  --border-soft: #e4ddd0;
+  --border-input: #dcd4c6;
+  --text-main: #1e242b;
+  --text-muted: #545e6b;
+  --text-light: #737d8a;
+  --python-blue: #2b5b84;
+  --python-blue-dark: #214768;
+  --python-gold: #f4b942;
+  --python-gold-dark: #e6a92e;
+  --sage-green: #2e7d5b;
+  --sage-bg: #edf5f0;
+  --sage-border: #c6e0d0;
+  --danger-red: #c93b3b;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-card: 0 12px 32px -10px rgba(30, 36, 43, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ============================================================================
+   LATAR BELAKANG FOTO PENUH SATU LAYAR DENGAN TRANSISI GRADASI PUTIH
+   ============================================================================ */
+.bg-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.bg-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: grayscale(100%) contrast(1.08);
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.3s ease-out, transform 2.2s ease-out;
+}
+
+.bg-photo.loaded {
+  opacity: 0.62;
+  transform: scale(1);
+}
+
+/* Transisi atmosferik putih di seluruh tampilan agar menyatu lembut (bukan gambar mentah) */
+.bg-white-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(255, 255, 255, 0.34) 36%,
+      rgba(255, 255, 255, 0.44) 72%,
+      rgba(255, 255, 255, 0.68) 100%
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.56) 100%
+    );
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Canvas Confetti */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Header / Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(228, 221, 208, 0.75);
+}
+
+.topbar-inner {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 2px 8px rgba(30, 36, 43, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.brand-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-left: 0.35rem;
+}
+
+.topbar-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--python-blue);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(43, 91, 132, 0.22);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Container Utama */
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.badge-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 248, 231, 0.92);
+  border: 1px solid rgba(244, 185, 66, 0.65);
+  color: #785206;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.6);
+}
+
+.badge-success {
+  align-self: center;
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+  color: var(--sage-green);
+}
+
+.hero h1 {
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #14191f;
+  text-shadow: 0 1px 18px rgba(255, 255, 255, 0.95);
+}
+
+.highlight-underline {
+  color: var(--python-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--python-gold);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 5px;
+}
+
+.hero-desc {
+  color: #242b33;
+  font-size: 1.02rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Komponen Card (Kaca Transparan Putih agar Foto Latar Terlihat di Seluruh Layar) */
+.card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card-header {
+  background: rgba(244, 241, 234, 0.85);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.card-header-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--python-blue);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.header-btn-group {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.card-body {
+  padding: 1.4rem 1.35rem;
+}
+
+/* Tombol */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--border-input);
+  color: var(--text-muted);
+}
+
+.btn-outline:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.btn-primary {
+  background: var(--python-blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--python-blue-dark);
+}
+
+.btn-gold {
+  background: var(--python-gold);
+  color: var(--text-main);
+}
+
+.btn-gold:hover {
+  background: var(--python-gold-dark);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--python-blue);
+  color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(43, 91, 132, 0.35);
+}
+
+.btn-submit:hover {
+  background: var(--python-blue-dark);
+  transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Kotak Kode Python */
+.code-box {
+  background: rgba(250, 248, 245, 0.92);
+  border: 1px solid #ece6da;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  font-size: 0.86rem;
+  overflow-x: auto;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.tok-var {
+  color: var(--python-blue);
+  font-weight: 600;
+}
+
+.tok-str {
+  color: var(--sage-green);
+}
+
+.tok-fn {
+  color: #9a5b13;
+  font-weight: 600;
+}
+
+.output-box {
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  color: #1f543c;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.output-box.running {
+  opacity: 0.35;
+  transform: translateY(4px);
+}
+
+.output-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sage-green);
+  margin-bottom: 0.2rem;
+}
+
+/* Bagian Ucapan Acak */
+.quote-content {
+  transition: opacity 0.2s ease;
+}
+
+.quote-content.fading {
+  opacity: 0;
+}
+
+.quote-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 7px;
+  background: rgba(43, 91, 132, 0.12);
+  color: var(--python-blue);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.quote-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+}
+
+.quote-python {
+  display: inline-block;
+  background: rgba(250, 248, 245, 0.92);
+  border: 1px solid #ece6da;
+  color: var(--sage-green);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.reaction-bar {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #efeae0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.reaction-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.reaction-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.reaction-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.95);
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reaction-btn.active {
+  background: var(--python-blue);
+  border-color: var(--python-blue);
+  color: #fff;
+}
+
+/* Formulir Feedback */
+.form-intro {
+  padding-bottom: 1rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid #efeae0;
+}
+
+.form-intro h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.form-intro p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.label-row .form-label {
+  margin-bottom: 0;
+}
+
+.label-hint {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+.required-star {
+  color: var(--danger-red);
+}
+
+.anon-toggle {
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-input);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.anon-toggle.active {
+  background: var(--python-blue);
+  border-color: var(--python-blue);
+  color: #fff;
+}
+
+.input-control,
+.textarea-control {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(250, 248, 245, 0.92);
+  border: 1px solid var(--border-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+}
+
+.input-control:focus,
+.textarea-control:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--python-blue);
+  box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.14);
+}
+
+.input-control:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.textarea-control {
+  resize: vertical;
+  min-height: 115px;
+}
+
+/* Pilihan Kesan Belajar */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+@media (max-width: 560px) {
+  .mood-grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-sub {
+    display: none;
+  }
+}
+
+.mood-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mood-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(250, 248, 245, 0.92);
+  border: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  height: 100%;
+}
+
+.mood-option input:checked + .mood-card {
+  background: rgba(43, 91, 132, 0.1);
+  border-color: var(--python-blue);
+  box-shadow: 0 0 0 1px var(--python-blue);
+}
+
+.mood-emoji {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.mood-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.mood-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Pilihan Materi Favorit */
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.topic-pill {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.92);
+  border: 1px solid var(--border-input);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.topic-pill.selected {
+  background: var(--sage-green);
+  border-color: var(--sage-green);
+  color: #fff;
+}
+
+.helper-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-light);
+  margin-top: 0.4rem;
+}
+
+.error-banner {
+  display: none;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: #fdf2f2;
+  border: 1px solid #f5c2c2;
+  color: #a93232;
+  font-size: 0.86rem;
+  margin-bottom: 1rem;
+}
+
+.error-banner.show {
+  display: block;
+}
+
+/* Kartu Kenangan Setelah Terkirim */
+.success-view {
+  display: none;
+  text-align: center;
+}
+
+.success-view.show {
+  display: block;
+}
+
+.success-heading {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-top: 0.65rem;
+}
+
+.success-subtext {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 480px;
+  margin: 0.35rem auto 0;
+}
+
+.memory-card {
+  max-width: 500px;
+  margin: 1.5rem auto;
+  text-align: left;
+  background: linear-gradient(135deg, #2b5b84 0%, #1d405e 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 16px 34px -10px rgba(30, 64, 94, 0.35);
+}
+
+.memory-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 1rem;
+}
+
+.memory-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--python-gold);
+}
+
+.memory-title {
+  font-size: 1.05rem;
+}
+
+.memory-icon {
+  font-size: 1.6rem;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .memory-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.memory-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+}
+
+.memory-box span {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.memory-box strong {
+  font-size: 0.86rem;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.text-gold {
+  color: var(--python-gold);
+}
+
+.memory-quote {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 0.85rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
+}
+
+.memory-quote-title {
+  color: var(--python-gold);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.memory-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+/* Footer */
+.footer {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(228, 221, 208, 0.75);
+  padding: 1.5rem 1.25rem 4.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer code {
+  color: var(--python-blue);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* Tombol Mini Pemutar Lagu ("About You - The 1975") */
+.music-pill {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 10px 25px -6px rgba(30, 36, 43, 0.2);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
+}
+
+.music-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(30, 36, 43, 0.26);
+}
+
+.music-pill.needs-tap {
+  border-color: var(--python-gold);
+  box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.28), 0 10px 25px -6px rgba(30, 36, 43, 0.2);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+  width: 14px;
+}
+
+.eq-bars span {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--python-blue);
+  transition: height 0.2s ease;
+}
+
+.music-pill.playing .eq-bars span:nth-child(1) {
+  animation: eqBounce 0.7s ease-in-out infinite alternate;
+}
+
+.music-pill.playing .eq-bars span:nth-child(2) {
+  animation: eqBounce 0.5s ease-in-out 0.2s infinite alternate;
+}
+
+.music-pill.playing .eq-bars span:nth-child(3) {
+  animation: eqBounce 0.8s ease-in-out 0.1s infinite alternate;
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 13px;
+  }
+}
+
+/* Tetap di dalam viewport dengan opacity nyaris nol agar browser tidak memblokir video */
+.yt-hidden-mount {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: -2;
+  opacity: 0.001;
+  pointer-events: none;
+}
+/* ============================================================================
+   PENYESUAIAN TAMPILAN HP & TABLET (MULTIPLATFORM)
+   ============================================================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Mencegah latar foto terpotong saat address bar browser HP naik-turun */
+.bg-backdrop {
+  height: 100dvh;
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 0.65rem 1rem;
+  }
+
+  .topbar-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .container {
+    padding: 1.35rem 0.9rem 5.5rem;
+    gap: 1.35rem;
+  }
+
+  .hero h1 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
+
+  .hero-desc {
+    font-size: 0.94rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .card-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .card-body {
+    padding: 1.1rem 1rem;
+  }
+
+  .code-box {
+    font-size: 0.78rem;
+    padding: 0.85rem;
+  }
+
+  /* Ukuran 16px mencegah layar iPhone/HP otomatis zoom saat kolom diketik */
+  .input-control,
+  .textarea-control {
+    font-size: 16px;
+  }
+
+  /* Area sentuh jari lebih nyaman di layar HP */
+  .btn,
+  .topic-pill {
+    min-height: 40px;
+  }
+
+  .memory-card {
+    padding: 1.15rem;
+  }
+
+  .memory-footer {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* Tombol pemutar lagu About You pas & rapi di bagian bawah layar HP */
+  .music-pill {
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.85rem;
+    justify-content: center;
+    font-size: 0.76rem;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .footer {
+    padding-bottom: 5.2rem;
+  }
+}
